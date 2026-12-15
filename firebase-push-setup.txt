@@ -1,0 +1,11 @@
+PUSH NOTIFICATION - LANGKAH AKTIVASI
+
+Notifikasi uji dan izin browser tersedia di versi awal. Untuk push terjadwal yang tetap terkirim ketika aplikasi ditutup/layar terkunci, perlu backend:
+1. Buat project Firebase dan aktifkan Cloud Messaging + Firestore.
+2. Daftarkan aplikasi web dan dapatkan konfigurasi Firebase serta VAPID key.
+3. Tambahkan Firebase Messaging SDK dan konfigurasi ke service worker khusus messaging.
+4. Simpan token perangkat dan jadwal pengingat ke Firestore.
+5. Buat Cloud Function/Cloud Scheduler untuk memeriksa jadwal dan mengirim FCM tepat waktu.
+6. Simpan kredensial server hanya di Secret Manager, jangan di file JS publik.
+
+PWA harus di-host melalui HTTPS. Android/browser dapat membatasi notifikasi karena izin, mode hemat baterai, atau pengaturan sistem. File statis saja tidak dapat menjamin push terjadwal ketika aplikasi ditutup.
